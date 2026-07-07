@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaya's Expense Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1> Jays's Expense Tracker</h1>
+    <button class="toggle-btn" id="themeToggle">🌙</button>
+  </header>
+
+  <div class="summary">
+    <div class="summary-card balance">
+      <div class="label">Balance</div>
+      <div class="amount" id="balanceAmt">₹0</div>
+    </div>
+    <div class="summary-card income">
+      <div class="label">Income</div>
+      <div class="amount" id="incomeAmt">₹0</div>
+    </div>
+    <div class="summary-card expense">
+      <div class="label">Expense</div>
+      <div class="amount" id="expenseAmt">₹0</div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="type-toggle">
+      <button class="type-btn active-income" id="incomeBtn" onclick="setType('income')">Income</button>
+      <button class="type-btn" id="expenseBtn" onclick="setType('expense')">Expense</button>
+    </div>
+    <div class="form-row">
+      <input type="number" id="amountInput" placeholder="Amount (₹)">
+    </div>
+    <div class="form-row">
+      <select id="categoryInput">
+        <option value="Food">Food</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Bills">Bills</option>
+        <option value="Travel">Travel</option>
+        <option value="Salary">Salary</option>
+        <option value="Freelance">Freelance</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="date" id="dateInput">
+    </div>
+    <button class="add-btn" onclick="addTransaction()">+ Add Transaction</button>
+  </div>
+
+  <div class="filters" id="filterChips"></div>
+
+  <div class="transaction-list" id="transactionList"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

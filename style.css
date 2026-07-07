@@ -1,0 +1,193 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+body {
+  background: linear-gradient(135deg, #fdeff9, #f3e6ff, #f0f0ff);
+  min-height: 100vh;
+  transition: background 0.4s;
+  padding: 20px;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #f1f1f1;
+}
+
+.container { max-width: 480px; margin: 0 auto; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 24px;
+  background: linear-gradient(90deg, #a044ff, #ff6ec7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.toggle-btn {
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+body.dark .toggle-btn { background: #2c2c54; color: #fff; }
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(160,68,255,0.15);
+}
+
+body.dark .summary-card { background: #22223a; }
+
+.summary-card .label { font-size: 12px; opacity: 0.7; margin-bottom: 6px; }
+.summary-card .amount { font-size: 16px; font-weight: bold; }
+
+.balance .amount { color: #a044ff; }
+.income .amount { color: #2ecc71; }
+.expense .amount { color: #ff4d6d; }
+
+.form-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 4px 15px rgba(160,68,255,0.15);
+  margin-bottom: 20px;
+}
+
+body.dark .form-card { background: #22223a; }
+
+.form-row { display: flex; gap: 10px; margin-bottom: 10px; }
+
+input, select {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #eecbf0;
+  outline: none;
+  font-size: 14px;
+  background: #fdf6ff;
+}
+
+body.dark input, body.dark select {
+  background: #33335a;
+  border: 1px solid #4a4a7a;
+  color: #fff;
+}
+
+.type-toggle { display: flex; gap: 8px; margin-bottom: 10px; }
+
+.type-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px solid #eecbf0;
+  background: #fdf6ff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+body.dark .type-btn {
+  background: #33335a;
+  border: 2px solid #4a4a7a;
+  color: #fff;
+}
+
+.type-btn.active-income { background: #2ecc71; color: #fff; border-color: #2ecc71; }
+.type-btn.active-expense { background: #ff4d6d; color: #fff; border-color: #ff4d6d; }
+
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #a044ff, #ff6ec7);
+  color: #fff;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 15px;
+  padding-bottom: 4px;
+}
+
+.filter-chip {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #eecbf0;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+body.dark .filter-chip {
+  background: #22223a;
+  border: 1px solid #4a4a7a;
+  color: #fff;
+}
+
+.filter-chip.active {
+  background: linear-gradient(90deg, #a044ff, #ff6ec7);
+  color: #fff;
+  border: none;
+}
+
+.transaction-list { display: flex; flex-direction: column; gap: 10px; }
+
+.transaction {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(160,68,255,0.1);
+}
+
+body.dark .transaction { background: #22223a; }
+
+.t-left { display: flex; flex-direction: column; }
+.t-category { font-weight: 600; font-size: 14px; }
+.t-date { font-size: 12px; opacity: 0.6; }
+
+.t-right { display: flex; align-items: center; gap: 10px; }
+.t-amount { font-weight: bold; font-size: 15px; }
+.t-amount.income { color: #2ecc71; }
+.t-amount.expense { color: #ff4d6d; }
+
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #ff4d6d;
+  opacity: 0.7;
+}
+
+.empty-state { text-align: center; padding: 30px; opacity: 0.6; font-size: 14px; }
